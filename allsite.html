@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AllSite Ethiopia — የስራ ማስታወቂያ ሁሉ አንድ ቦታ</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D1117;
+  --surface:#161B22;
+  --surface2:#1F2937;
+  --teal:#00C9A7;
+  --teal-dark:#00A388;
+  --amber:#FFB830;
+  --amber-dark:#E6A020;
+  --green:#2E7D32;
+  --red:#C62828;
+  --yellow:#F9A825;
+  --text:#E6EDF3;
+  --text-muted:#8B949E;
+  --border:#30363D;
+  --radius:14px;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+  --transition:0.28s cubic-bezier(0.4,0,0.2,1);
+  --tg:#0088CC;
+  --web:#FF6B35;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+
+/* ═══ LANGUAGE GATE ═══ */
+#lang-gate{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#0D1117 0%,#1a0a2e 50%,#0a1a0d 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  padding:2rem;
+}
+.gate-logo{display:flex;align-items:center;gap:14px;margin-bottom:1rem}
+.gate-logo svg{width:60px;height:60px}
+.gate-logo-text{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;color:#fff}
+.gate-logo-text span{color:var(--teal)}
+.gate-tagline{font-size:0.95rem;color:rgba(255,255,255,0.45);margin-bottom:3rem;text-align:center;max-width:320px;line-height:1.6}
+.gate-heading{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase;text-align:center}
+.lang-cards{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center}
+.lang-card{
+  width:150px;height:160px;border-radius:18px;border:2px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.04);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;
+  transition:all var(--transition);padding:1.25rem;
+  backdrop-filter:blur(10px);
+}
+.lang-card:hover{border-color:var(--teal);background:rgba(0,201,167,0.08);transform:translateY(-4px)}
+.lang-flag{font-size:2.5rem}
+.lang-name{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#fff}
+.lang-native{font-size:0.8rem;color:rgba(255,255,255,0.5)}
+.gate-footer{margin-top:2.5rem;font-size:0.75rem;color:rgba(255,255,255,0.2);text-align:center}
+.eth-stripe{display:flex;gap:4px;margin-top:1rem;justify-content:center}
+.eth-stripe span{width:28px;height:4px;border-radius:2px}
+
+/* ═══ APP (hidden until lang chosen) ═══ */
+#app{display:none;min-height:100vh}
+
+/* ═══ NAV ═══ */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,17,23,0.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:1rem;
+  padding:0 4%;height:64px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.nav-logo-text{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:800;color:#fff}
+.nav-logo-text span{color:var(--teal)}
+.nav-search{flex:1;max-width:420px;position:relative}
+.nav-search input{
+  width:100%;padding:0.55rem 1rem 0.55rem 2.5rem;
+  background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;
+  color:var(--text);font-size:0.875rem;font-family:'Inter',sans-serif;outline:none;
+  transition:border-color var(--transition);
+}
+.nav-search input:focus{border-color:var(--teal)}
+.nav-search input::placeholder{color:var(--text-muted)}
+.nav-search-icon{position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem;pointer-events:none}
+.nav-right{display:flex;align-items:center;gap:0.75rem;margin-left:auto}
+.lang-switcher{display:flex;align-items:center;gap:0.5rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.4rem 0.8rem;cursor:pointer;font-size:0.8rem;color:var(--text-muted);transition:all var(--transition)}
+.lang-switcher:hover{border-color:var(--teal);color:var(--teal)}
+.stats-pill{background:rgba(0,201,167,0.1);border:1px solid rgba(0,201,167,0.25);color:var(--teal);font-size:0.75rem;font-weight:600;padding:0.35rem 0.8rem;border-radius:20px;white-space:nowrap}
+
+/* ═══ HERO ═══ */
+.hero{
+  padding:4rem 4% 3rem;
+  background:linear-gradient(180deg,rgba(0,201,167,0.04) 0%,transparent 100%);
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+.hero-eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:0.75rem}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:30px;height:1px;background:rgba(0,201,167,0.4)}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:1rem;color:#fff}
+.hero-title .accent{color:var(--teal)}
+.hero-sub{font-size:1rem;color:var(--text-muted);max-width:520px;margin:0 auto 2rem;line-height:1.7}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:800;color:var(--amber);line-height:1}
+.hero-stat-label{font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ═══ FILTERS ═══ */
+.filters-bar{padding:1.25rem 4%;display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border);background:var(--surface)}
+.filter-chip{padding:0.4rem 1rem;border-radius:20px;font-size:0.78rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text-muted);transition:all var(--transition);white-space:nowrap;font-family:'Inter',sans-serif}
+.filter-chip:hover{border-color:var(--teal);color:var(--teal)}
+.filter-chip.active{background:var(--teal);color:#0D1117;border-color:var(--teal)}
+.filter-label{font-size:0.75rem;color:var(--text-muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-right:0.25rem;white-space:nowrap}
+
+/* ═══ GRID ═══ */
+.main-content{padding:2rem 4%}
+.section-heading{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
+.sites-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-bottom:3rem}
+
+/* ═══ SITE CARD ═══ */
+.site-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:1.4rem;transition:all var(--transition);cursor:default;
+  display:flex;flex-direction:column;gap:0.9rem;position:relative;overflow:hidden;
+}
+.site-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:opacity var(--transition)}
+.site-card.tg-card::before{background:linear-gradient(90deg,var(--tg),#00A8E8)}
+.site-card.web-card::before{background:linear-gradient(90deg,var(--web),var(--amber))}
+.site-card:hover{border-color:rgba(0,201,167,0.35);transform:translateY(-3px);box-shadow:var(--shadow)}
+.site-card:hover::before{opacity:1}
+.card-header{display:flex;align-items:flex-start;gap:0.9rem}
+.card-avatar{width:50px;height:50px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--surface2)}
+.card-avatar-fallback{width:50px;height:50px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;font-family:'Space Grotesk',sans-serif}
+.card-info{flex:1;min-width:0}
+.card-name{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap}
+.badge{font-size:0.65rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:6px;letter-spacing:0.5px;text-transform:uppercase}
+.badge-tg{background:rgba(0,136,204,0.15);color:#4FC3F7;border:1px solid rgba(0,136,204,0.3)}
+.badge-web{background:rgba(255,107,53,0.15);color:#FF8A65;border:1px solid rgba(255,107,53,0.3)}
+.badge-govt{background:rgba(46,125,50,0.15);color:#81C784;border:1px solid rgba(46,125,50,0.3)}
+.badge-ngo{background:rgba(156,39,176,0.15);color:#CE93D8;border:1px solid rgba(156,39,176,0.3)}
+.subs-count{font-size:0.75rem;color:var(--text-muted);display:flex;align-items:center;gap:0.3rem}
+.card-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-actions{display:flex;gap:0.6rem;margin-top:0.25rem}
+.btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1.1rem;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all var(--transition);border:none;text-decoration:none;font-family:'Inter',sans-serif;white-space:nowrap}
+.btn-tg{background:var(--tg);color:#fff}
+.btn-tg:hover{background:#006dad;transform:translateY(-1px)}
+.btn-web{background:var(--web);color:#fff}
+.btn-web:hover{background:#E55A2B;transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text-muted)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+.btn-copy{background:transparent;border:1.5px solid var(--border);color:var(--text-muted);padding:0.5rem 0.7rem}
+.btn-copy:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ═══ EMPTY STATE ═══ */
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--text-muted);grid-column:1/-1}
+.empty-state .icon{font-size:3rem;margin-bottom:1rem}
+.empty-state p{font-size:0.9rem}
+
+/* ═══ TICKER ═══ */
+.ticker{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.65rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:3rem;animation:ticker 30s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{font-size:0.78rem;color:var(--text-muted);display:inline-flex;align-items:center;gap:0.5rem;padding:0 0.5rem}
+.ticker-item strong{color:var(--teal);font-weight:600}
+.ticker-dot{width:5px;height:5px;background:var(--border);border-radius:50%;flex-shrink:0}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2.5rem 4% 1.5rem;margin-top:4rem}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.footer-brand p{font-size:0.83rem;color:var(--text-muted);margin-top:0.5rem;max-width:250px;line-height:1.7}
+.footer-links{display:flex;flex-direction:column;gap:0.5rem}
+.footer-links h4{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:0.25rem}
+.footer-links a{font-size:0.83rem;color:var(--text-muted);text-decoration:none;cursor:pointer;transition:color var(--transition)}
+.footer-links a:hover{color:var(--teal)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.2)}
+.footer-bottom .dev{color:var(--teal);font-weight:600}
+
+/* ═══ TOAST ═══ */
+#toast-wrap{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;display:flex;flex-direction:column;gap:0.5rem}
+.toast{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--teal);color:var(--text);padding:0.8rem 1.2rem;border-radius:10px;font-size:0.84rem;box-shadow:var(--shadow);animation:toastIn 0.3s ease;max-width:280px}
+@keyframes toastIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+/* ═══ MODAL (Job detail) ═══ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(6px)}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;max-width:480px;width:100%;position:relative;animation:modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);max-height:90vh;overflow-y:auto}
+@keyframes modalIn{from{opacity:0;transform:scale(0.92) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--surface2);border:1px solid var(--border);width:32px;height:32px;border-radius:50%;cursor:pointer;color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:all var(--transition)}
+.modal-close:hover{color:var(--text);border-color:var(--teal)}
+
+/* ═══ SCROLL BAR ═══ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:640px){
+  .hero{padding:2.5rem 4% 2rem}
+  .hero-stats{gap:1.5rem}
+  .main-content{padding:1.5rem 4%}
+  .sites-grid{grid-template-columns:1fr}
+  nav{padding:0 4%;gap:0.75rem}
+  .stats-pill{display:none}
+  .filters-bar{padding:1rem 4%}
+  .lang-card{width:130px;height:145px}
+}
+@media(max-width:400px){
+  .lang-cards{gap:0.75rem}
+  .lang-card{width:120px;height:130px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     LANGUAGE GATE
+═══════════════════════════════════ -->
+<div id="lang-gate">
+  <div class="gate-logo">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="60" height="60" rx="16" fill="#00C9A7"/>
+      <rect x="10" y="28" width="40" height="4" rx="2" fill="#0D1117"/>
+      <rect x="28" y="10" width="4" height="40" rx="2" fill="#0D1117"/>
+      <circle cx="30" cy="30" r="12" stroke="#0D1117" stroke-width="3.5" fill="none"/>
+      <path d="M20 22 Q30 18 40 22" stroke="#0D1117" stroke-width="2" fill="none"/>
+      <path d="M20 38 Q30 42 40 38" stroke="#0D1117" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="gate-logo-text">All<span>Site</span></div>
+  </div>
+  <p class="gate-tagline" id="gate-tagline">Your gateway to every job site in Ethiopia — in one place</p>
+  <div class="gate-heading" id="gate-heading">Choose Your Language · ቋንቋ ይምረጡ · Afaan Filadhu</div>
+  <div class="lang-cards">
+    <div class="lang-card" onclick="selectLang('en')">
+      <div class="lang-flag">🇬🇧</div>
+      <div class="lang-name">English</div>
+      <div class="lang-native">English</div>
+    </div>
+    <div class="lang-card" onclick="selectLang('am')">
+      <div class="lang-flag">🇪🇹</div>
+      <div class="lang-name">አማርኛ</div>
+      <div class="lang-native">Amharic</div>
+    </div>
+    <div class="lang-card" onclick="selectLang('or')">
+      <div class="lang-flag">🇪🇹</div>
+      <div class="lang-name">Afaan Oromoo</div>
+      <div class="lang-native">Oromo</div>
+    </div>
+  </div>
+  <div class="eth-stripe">
+    <span style="background:#2E7D32"></span>
+    <span style="background:#F9A825"></span>
+    <span style="background:#C62828"></span>
+  </div>
+  <p class="gate-footer">AllSite Ethiopia · Developed by Fikri Kadugna</p>
+</div>
+
+<!-- ═══════════════════════════════════
+     APP
+═══════════════════════════════════ -->
+<div id="app">
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg width="32" height="32" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="60" height="60" rx="16" fill="#00C9A7"/>
+      <rect x="10" y="28" width="40" height="4" rx="2" fill="#0D1117"/>
+      <rect x="28" y="10" width="4" height="40" rx="2" fill="#0D1117"/>
+      <circle cx="30" cy="30" r="12" stroke="#0D1117" stroke-width="3.5" fill="none"/>
+      <path d="M20 22 Q30 18 40 22" stroke="#0D1117" stroke-width="2" fill="none"/>
+      <path d="M20 38 Q30 42 40 38" stroke="#0D1117" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="nav-logo-text">All<span>Site</span></div>
+  </a>
+  <div class="nav-search">
+    <span class="nav-search-icon">🔍</span>
+    <input type="text" id="searchBox" placeholder="Search job sites…" oninput="filterSites()"/>
+  </div>
+  <div class="nav-right">
+    <div class="stats-pill" id="nav-stats-pill">20+ Sites</div>
+    <div class="lang-switcher" onclick="showLangGate()">
+      <span id="nav-lang-flag">🇬🇧</span>
+      <span id="nav-lang-name">EN</span>
+    </div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow" id="hero-eyebrow">Ethiopia's #1 Job Aggregator</div>
+  <h1 class="hero-title" id="hero-title">Every Job Site.<br><span class="accent">One Place.</span></h1>
+  <p class="hero-sub" id="hero-sub">Find Telegram channels, job websites, NGO boards, and government portals — all in one app. Stop switching tabs, start finding jobs.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-sites">22</div><div class="hero-stat-label" id="stat-sites-label">Job Sites</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">1M+</div><div class="hero-stat-label" id="stat-reach-label">Total Reach</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">Free</div><div class="hero-stat-label" id="stat-cost-label">Always Free</div></div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <span class="filter-label" id="filter-label">Filter:</span>
+  <span class="filter-chip active" onclick="setFilter('all',this)" id="fc-all">All</span>
+  <span class="filter-chip" onclick="setFilter('telegram',this)" id="fc-tg">📱 Telegram</span>
+  <span class="filter-chip" onclick="setFilter('website',this)" id="fc-web">🌐 Website</span>
+  <span class="filter-chip" onclick="setFilter('govt',this)" id="fc-govt">🏛️ Government</span>
+  <span class="filter-chip" onclick="setFilter('ngo',this)" id="fc-ngo">🌍 NGO / Int'l</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="section-heading" id="tg-section-heading">📱 Telegram Channels</div>
+  <div class="sites-grid" id="tg-grid"></div>
+
+  <div class="section-heading" id="web-section-heading">🌐 Job Websites</div>
+  <div class="sites-grid" id="web-grid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="30" height="30" viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="16" fill="#00C9A7"/><rect x="10" y="28" width="40" height="4" rx="2" fill="#0D1117"/><rect x="28" y="10" width="4" height="40" rx="2" fill="#0D1117"/><circle cx="30" cy="30" r="12" stroke="#0D1117" stroke-width="3.5" fill="none"/><path d="M20 22 Q30 18 40 22" stroke="#0D1117" stroke-width="2" fill="none"/><path d="M20 38 Q30 42 40 38" stroke="#0D1117" stroke-width="2" fill="none"/></svg>
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:800;color:#fff">All<span style="color:#00C9A7">Site</span></span>
+      </div>
+      <p id="footer-desc">Ethiopia's complete job directory — Telegram, websites, NGOs & government all in one place.</p>
+    </div>
+    <div class="footer-links">
+      <h4 id="footer-h-quick">Quick Access</h4>
+      <a onclick="setFilter('telegram',document.querySelector('[onclick*=telegram]'))">📱 Telegram Channels</a>
+      <a onclick="setFilter('website',document.querySelector('[onclick*=website]'))">🌐 Job Websites</a>
+      <a onclick="setFilter('ngo',document.querySelector('[onclick*=ngo]'))">🌍 NGO Jobs</a>
+      <a onclick="setFilter('govt',document.querySelector('[onclick*=govt]'))">🏛️ Government</a>
+    </div>
+    <div class="footer-links">
+      <h4 id="footer-h-contact">Contact</h4>
+      <a href="tel:+251924974692">📞 0924 974 692</a>
+      <a href="mailto:fikrikadugna@gmail.com">✉️ fikrikadugna@gmail.com</a>
+      <a>📍 Addis Ababa, Ethiopia</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footer-copy">© 2026 AllSite Ethiopia. All rights reserved. 🇪🇹</p>
+    <p>Developed by <span class="dev">Fikri Kadugna</span></p>
+  </div>
+</footer>
+
+</div><!-- #app -->
+
+<!-- MODAL -->
+<div class="modal-bg" id="siteModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-wrap"></div>
+
+<script>
+// ═══════════════════════════════════════
+// TRANSLATIONS
+// ═══════════════════════════════════════
+const T = {
+  en: {
+    heroEyebrow: "Ethiopia's #1 Job Aggregator",
+    heroTitle: "Every Job Site.<br><span class='accent'>One Place.</span>",
+    heroSub: "Find Telegram channels, job websites, NGO boards, and government portals — all in one app. Stop switching tabs, start finding jobs.",
+    statSites: "Job Sites", statReach: "Total Reach", statCost: "Always Free",
+    filterLabel: "Filter:", filterAll: "All", filterTg: "📱 Telegram", filterWeb: "🌐 Website", filterGovt: "🏛️ Government", filterNgo: "🌍 NGO / Int'l",
+    tgSection: "📱 Telegram Channels", webSection: "🌐 Job Websites",
+    btnJoin: "Join Channel", btnVisit: "Visit Site", btnCopy: "📋",
+    subsLabel: "subscribers", membersLabel: "members",
+    footerDesc: "Ethiopia's complete job directory — Telegram, websites, NGOs & government all in one place.",
+    footerQuick: "Quick Access", footerContact: "Contact",
+    footerCopy: "© 2026 AllSite Ethiopia. All rights reserved. 🇪🇹",
+    modalJoin: "Join on Telegram", modalVisit: "Visit Website", modalClose: "Close",
+    modalSubs: "Subscribers", modalMembers: "Members", modalAbout: "About",
+    copySuccess: "Link copied!", searchPlaceholder: "Search job sites…",
+    noResults: "No sites found for your search."
+  },
+  am: {
+    heroEyebrow: "ኢትዮጵያ ውስጥ ቁጥር 1 የሥራ ዳይሬክቶሪ",
+    heroTitle: "ሁሉም የሥራ ድረ-ገጾች<br><span class='accent'>አንድ ቦታ።</span>",
+    heroSub: "የቴሌግራም ቻናሎችን፣ የሥራ ድረ-ገጾችን፣ የNGO እና የመንግሥት ሥራ ማስታወቂያዎችን — ሁሉንም በአንድ ቦታ ያግኙ። ሥራ ለመፈለግ ቀላሉ መንገድ።",
+    statSites: "የሥራ ምንጮች", statReach: "ጠቅላላ ተጠቃሚ", statCost: "ሁሌም ነጻ",
+    filterLabel: "አጣር:", filterAll: "ሁሉም", filterTg: "📱 ቴሌግራም", filterWeb: "🌐 ድረ-ገጽ", filterGovt: "🏛️ መንግሥት", filterNgo: "🌍 ኢንተርናሽናል",
+    tgSection: "📱 የቴሌግራም ቻናሎች", webSection: "🌐 የሥራ ድረ-ገጾች",
+    btnJoin: "ቻናሉን ይቀላቀሉ", btnVisit: "ድረ-ገጽ ይጎብኙ", btnCopy: "📋",
+    subsLabel: "ሰዎች", membersLabel: "አባሎች",
+    footerDesc: "ሁሉም የኢትዮጵያ የሥራ ምንጮች — ቴሌግራም፣ ድረ-ገጾች፣ NGO እና መንግሥት አንድ ቦታ።",
+    footerQuick: "ፈጣን ማሰሻ", footerContact: "ያግኙን",
+    footerCopy: "© 2026 AllSite Ethiopia. መብቱ የተጠበቀ ነው። 🇪🇹",
+    modalJoin: "ቴሌግራም ላይ ይቀላቀሉ", modalVisit: "ድረ-ገጽ ይጎብኙ", modalClose: "ዝጋ",
+    modalSubs: "ሰዎች", modalMembers: "አባሎች", modalAbout: "ስለ",
+    copySuccess: "ሊንክ ተቀድቷል!", searchPlaceholder: "ሥራ ድረ-ገጽ ይፈልጉ…",
+    noResults: "ፍለጋዎ ምንም ውጤት አላምጣም።"
+  },
+  or: {
+    heroEyebrow: "Iddoo Hojii Lak. 1 Itoophiyaa",
+    heroTitle: "Iddoowwan Hojii Hundi.<br><span class='accent'>Bakka Tokko.</span>",
+    heroSub: "Chaanaalota Telegram, marsaalee hojii, dhaabbilee NGO fi mootummaa — hunda bakka tokkotti argadhu. Hojii barbaaduu salphisuu.",
+    statSites: "Iddoo Hojii", statReach: "Fayyadamtoota", statCost: "Kaffaltii Malee",
+    filterLabel: "Filadhu:", filterAll: "Hunda", filterTg: "📱 Telegram", filterWeb: "🌐 Marsaa", filterGovt: "🏛️ Mootummaa", filterNgo: "🌍 Addunyaa",
+    tgSection: "📱 Chaanaalota Telegram", webSection: "🌐 Marsaalee Hojii",
+    btnJoin: "Chaanaalatti Makamu", btnVisit: "Marsaa Daawwadhu", btnCopy: "📋",
+    subsLabel: "miseensota", membersLabel: "miseensota",
+    footerDesc: "Iddoowwan hojii Itoophiyaa hundi — Telegram, marsaalee, NGO fi mootummaa bakka tokkotti.",
+    footerQuick: "Filaannoo Ariifataa", footerContact: "Nu Quunnamaa",
+    footerCopy: "© 2026 AllSite Ethiopia. Mirgi Seeraan Eegameera. 🇪🇹",
+    modalJoin: "Telegram irratti Makamu", modalVisit: "Marsaa Daawwadhu", modalClose: "Cufii",
+    modalSubs: "miseensota", modalMembers: "miseensota", modalAbout: "Waa'ee",
+    copySuccess: "Liinkiin haqame!", searchPlaceholder: "Iddoo hojii barbaadi…",
+    noResults: "Barbaacha keessanif bu'aa hin argamne."
+  }
+};
+
+let currentLang = 'en';
+let currentFilter = 'all';
+
+// ═══════════════════════════════════════
+// DATA — All job sites
+// ═══════════════════════════════════════
+const sites = [
+  // ── TELEGRAM CHANNELS ──
+  {
+    id:1, type:'telegram', category:'telegram',
+    name:'Harmeejobs.com', subs:'292,196', icon:'https://harmeejobs.com/wp-content/uploads/2021/04/harmeejobs.png',
+    iconFallback:'HJ', iconBg:'#e8f5e9', iconColor:'#2E7D32',
+    desc:'All JOBS IN ONE PLACE. የስራ ማስታወቂያዎችን ለማወቅ ደርሳችሁ ። New job vacancies in Ethiopia daily.',
+    tgLink:'https://t.me/harmeejobs', website:'https://www.harmeejobs.com', hasWebsite:true,
+    badges:['badge-tg','badge-web']
+  },
+  {
+    id:2, type:'telegram', category:'telegram',
+    name:'Ethiojobs', subs:'214,263', icon:'https://ethiojobs.net/wp-content/themes/ethiojobs/assets/images/ethiojobs-logo.png',
+    iconFallback:'EJ', iconBg:'#e3f2fd', iconColor:'#1565C0',
+    desc:"Ethiopia's No. 1 Job Site. Be Discovered. የኢትዮጵያ ቁጥር 1 የሥራ ቦታ — ሥራዎችን ፈልጉ።",
+    tgLink:'https://t.me/ethiojobsofficial', website:'https://ethiojobs.net', hasWebsite:true,
+    badges:['badge-tg','badge-web']
+  },
+  {
+    id:3, type:'telegram', category:'telegram',
+    name:'EffoyJobs – Effoysira.com', subs:'305,380', icon:'',
+    iconFallback:'EF', iconBg:'#FFF8E1', iconColor:'#F57F17',
+    desc:'New Job Vacancies in Ethiopia. የተለያዩ የስራ ማስታወቂያዎች እና የስራ መረጃዎችን ስንልቅ በፍጥነት እንዲደርሱ ጋናለን.',
+    tgLink:'https://t.me/effoyjobs', website:'https://effoysira.com', hasWebsite:true,
+    badges:['badge-tg','badge-web']
+  },
+  {
+    id:4, type:'telegram', category:'telegram',
+    name:'Elelanajobs.com', subs:'170,849', icon:'',
+    iconFallback:'eL', iconBg:'#EDE7F6', iconColor:'#4527A0',
+    desc:'The Home Of Your Career Opportunity. በየቀኑ የሚወጡ አዳዲስ የስራ ማስታወቂያዎች ለማግኘት ። Hojii barraa yoo barbaaddan.',
+    tgLink:'https://t.me/elelanajobs', website:'https://www.elelanajobs.com', hasWebsite:true,
+    badges:['badge-tg','badge-web']
+  },
+  {
+    id:5, type:'telegram', category:'telegram',
+    name:'Embassy & NGO Jobs 🇪🇹', subs:'113,574', icon:'',
+    iconFallback:'NG', iconBg:'#E3F2FD', iconColor:'#0277BD',
+    desc:'ድርጅቶች  የ ስራ ቅጥር ማስታወቂያ ካላቸ መልክ ትቸላላቸሁ። Embassies and NGOs in Ethiopia job listings daily.',
+    tgLink:'https://t.me/jobs_in_ethio', website:null, hasWebsite:false,
+    badges:['badge-tg','badge-ngo']
+  },
+  {
+    id:6, type:'telegram', category:'telegram',
+    name:'E-LMIS – ብቁ', subs:'103,637', icon:'',
+    iconFallback:'BQ', iconBg:'#E3F2FD', iconColor:'#1565C0',
+    desc:'ብቁ ሰራተኛ • ብቁ ቅጣሪ • ብቁ ሙሳኔ ሰጪ። Ethiopia Labour Market Information System official channel.',
+    tgLink:'https://t.me/bequelmis1', website:'https://www.elmis.gov.et', hasWebsite:true,
+    badges:['badge-tg','badge-govt']
+  },
+  {
+    id:7, type:'telegram', category:'telegram',
+    name:'HaHuJobs For Fresh Graduates', subs:'50,201', icon:'',
+    iconFallback:'HH', iconBg:'#E0F2F1', iconColor:'#00796B',
+    desc:'Companies can post open job advertisements. Job listings targeted specifically for fresh Ethiopian graduates.',
+    tgLink:'https://t.me/hahujobsforfreshgraduates', website:null, hasWebsite:false,
+    badges:['badge-tg']
+  },
+  {
+    id:8, type:'telegram', category:'telegram',
+    name:'Afriwork – አፍሪወርክ', subs:'108,209', icon:'',
+    iconFallback:'AW', iconBg:'#FCE4EC', iconColor:'#AD1457',
+    desc:'አፍሪወርክ ቢዝነሶች እና የጋል ቅጣሪዎች ለስራቸው ከሚፈልጉ ፍሪላንሰሮች ። Freelance Ethiopia platform connecting businesses with freelancers.',
+    tgLink:'https://t.me/afriworkamharic', website:'https://afriwork.com', hasWebsite:true,
+    badges:['badge-tg','badge-web']
+  },
+  {
+    id:9, type:'telegram', category:'telegram',
+    name:'Sanyii Guddataa', subs:'238,231', icon:'',
+    iconFallback:'SG', iconBg:'#FFF3E0', iconColor:'#E65100',
+    desc:'Motivational and career guidance channel for Ethiopian youth. Inspiring stories, job tips and life advice.',
+    tgLink:'https://t.me/segnigudeta', website:null, hasWebsite:false,
+    badges:['badge-tg']
+  },
+  {
+    id:10, type:'telegram', category:'telegram',
+    name:'Solomon Debele Lemi', subs:'71,408', icon:'',
+    iconFallback:'SD', iconBg:'#E3F2FD', iconColor:'#1565C0',
+    desc:"Hamma Lubbuun jirtutti Abdii Hin kutiin — Don't give up as long as you live. Career & voluntary service channel.",
+    tgLink:'https://t.me/solomondabale2023', website:null, hasWebsite:false,
+    badges:['badge-tg']
+  },
+  // ── WEBSITES ──
+  {
+    id:11, type:'website', category:'website',
+    name:'Ethiojobs.net', subs:null, icon:'https://ethiojobs.net/wp-content/themes/ethiojobs/assets/images/ethiojobs-logo.png',
+    iconFallback:'EJ', iconBg:'#E3F2FD', iconColor:'#1565C0',
+    desc:"Ethiopia's leading online recruitment platform. Thousands of verified job listings across all sectors.",
+    tgLink:null, website:'https://ethiojobs.net', hasWebsite:true,
+    badges:['badge-web']
+  },
+  {
+    id:12, type:'website', category:'website',
+    name:'Harmeejobs.com', subs:null, icon:'',
+    iconFallback:'HJ', iconBg:'#e8f5e9', iconColor:'#2E7D32',
+    desc:'All jobs in one place. Browse thousands of vacancies from top companies in Ethiopia. Updated daily.',
+    tgLink:null, website:'https://www.harmeejobs.com', hasWebsite:true,
+    badges:['badge-web']
+  },
+  {
+    id:13, type:'website', category:'website',
+    name:'Afriwork.com', subs:null, icon:'',
+    iconFallback:'AW', iconBg:'#FCE4EC', iconColor:'#AD1457',
+    desc:"Africa's freelance marketplace. Find skilled Ethiopian professionals or post your freelance projects.",
+    tgLink:null, website:'https://afriwork.com', hasWebsite:true,
+    badges:['badge-web']
+  },
+  {
+    id:14, type:'website', category:'website',
+    name:'Effoysira.com', subs:null, icon:'',
+    iconFallback:'EF', iconBg:'#FFF8E1', iconColor:'#F57F17',
+    desc:'New job vacancies in Ethiopia updated daily. Search and apply for jobs directly through the website.',
+    tgLink:null, website:'https://effoysira.com', hasWebsite:true,
+    badges:['badge-web']
+  },
+  {
+    id:15, type:'website', category:'ngo',
+    name:'UN Jobs Ethiopia (ReliefWeb)', subs:null, icon:'',
+    iconFallback:'UN', iconBg:'#E3F2FD', iconColor:'#1A237E',
+    desc:'United Nations and international NGO job postings in Ethiopia. Humanitarian, development and technical roles.',
+    tgLink:null, website:'https://reliefweb.int/jobs?country=Ethiopia', hasWebsite:true,
+    badges:['badge-ngo']
+  },
+  {
+    id:16, type:'website', category:'ngo',
+    name:'World Food Programme Ethiopia', subs:null, icon:'',
+    iconFallback:'WF', iconBg:'#FFF8E1', iconColor:'#F57F17',
+    desc:'WFP Ethiopia career opportunities. Join the world\'s largest humanitarian organisation fighting hunger.',
+    tgLink:null, website:'https://www.wfp.org/careers', hasWebsite:true,
+    badges:['badge-ngo']
+  },
+  {
+    id:17, type:'website', category:'govt',
+    name:'Ethiopian Civil Service (ELMIS)', subs:null, icon:'',
+    iconFallback:'CS', iconBg:'#E8F5E9', iconColor:'#1B5E20',
+    desc:"Official Ethiopian government labour market platform. Find civil service positions and government vacancies.",
+    tgLink:null, website:'https://www.elmis.gov.et', hasWebsite:true,
+    badges:['badge-govt']
+  },
+  {
+    id:18, type:'website', category:'govt',
+    name:'Addis Ababa City Administration', subs:null, icon:'',
+    iconFallback:'AA', iconBg:'#E8F5E9', iconColor:'#2E7D32',
+    desc:"Official Addis Ababa city government job board. Municipal and public service vacancies across all city bureaus.",
+    tgLink:null, website:'https://www.addisababa.gov.et', hasWebsite:true,
+    badges:['badge-govt']
+  },
+  {
+    id:19, type:'website', category:'website',
+    name:'LinkedIn Ethiopia Jobs', subs:null, icon:'',
+    iconFallback:'Li', iconBg:'#E3F2FD', iconColor:'#0A66C2',
+    desc:'Search LinkedIn for Ethiopian job opportunities. Connect with employers and apply directly for professional roles.',
+    tgLink:null, website:'https://www.linkedin.com/jobs/search/?location=Ethiopia', hasWebsite:true,
+    badges:['badge-web']
+  },
+  {
+    id:20, type:'website', category:'ngo',
+    name:'UNICEF Ethiopia Careers', subs:null, icon:'',
+    iconFallback:'UC', iconBg:'#E3F2FD', iconColor:'#1565C0',
+    desc:"UNICEF Ethiopia job opportunities. Work for children's rights — positions in health, education, and protection.",
+    tgLink:null, website:'https://www.unicef.org/careers', hasWebsite:true,
+    badges:['badge-ngo']
+  },
+  {
+    id:21, type:'website', category:'website',
+    name:'Jobsinaddis.com', subs:null, icon:'',
+    iconFallback:'JA', iconBg:'#FFF3E0', iconColor:'#BF360C',
+    desc:'Jobs in Addis Ababa — browse local company vacancies, hospitality, finance, IT and NGO positions.',
+    tgLink:null, website:'https://www.jobsinaddis.com', hasWebsite:true,
+    badges:['badge-web']
+  },
+  {
+    id:22, type:'website', category:'ngo',
+    name:'IRC Ethiopia (Int. Rescue Committee)', subs:null, icon:'',
+    iconFallback:'IR', iconBg:'#FCE4EC', iconColor:'#C62828',
+    desc:'IRC Ethiopia careers. Humanitarian work — protection, livelihoods, health, water and sanitation positions.',
+    tgLink:null, website:'https://rescue.org/careers', hasWebsite:true,
+    badges:['badge-ngo']
+  },
+];
+
+// ═══════════════════════════════════════
+// LANGUAGE SYSTEM
+// ═══════════════════════════════════════
+function selectLang(lang) {
+  currentLang = lang;
+  document.getElementById('lang-gate').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  applyLang(lang);
+  renderAll();
+  buildTicker();
+}
+
+function showLangGate() {
+  document.getElementById('lang-gate').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+function applyLang(lang) {
+  const t = T[lang];
+  const flagMap = {en:'🇬🇧', am:'🇪🇹', or:'🇪🇹'};
+  const nameMap = {en:'EN', am:'አማ', or:'OR'};
+  document.getElementById('nav-lang-flag').textContent = flagMap[lang];
+  document.getElementById('nav-lang-name').textContent = nameMap[lang];
+  document.getElementById('hero-eyebrow').textContent = t.heroEyebrow;
+  document.getElementById('hero-title').innerHTML = t.heroTitle;
+  document.getElementById('hero-sub').textContent = t.heroSub;
+  document.getElementById('stat-sites-label').textContent = t.statSites;
+  document.getElementById('stat-reach-label').textContent = t.statReach;
+  document.getElementById('stat-cost-label').textContent = t.statCost;
+  document.getElementById('filter-label').textContent = t.filterLabel;
+  document.getElementById('fc-all').textContent = t.filterAll;
+  document.getElementById('fc-tg').textContent = t.filterTg;
+  document.getElementById('fc-web').textContent = t.filterWeb;
+  document.getElementById('fc-govt').textContent = t.filterGovt;
+  document.getElementById('fc-ngo').textContent = t.filterNgo;
+  document.getElementById('tg-section-heading').textContent = t.tgSection;
+  document.getElementById('web-section-heading').textContent = t.webSection;
+  document.getElementById('footer-desc').textContent = t.footerDesc;
+  document.getElementById('footer-h-quick').textContent = t.footerQuick;
+  document.getElementById('footer-h-contact').textContent = t.footerContact;
+  document.getElementById('footer-copy').textContent = t.footerCopy;
+  document.getElementById('searchBox').placeholder = t.searchPlaceholder;
+}
+
+// ═══════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════
+function renderAll() {
+  const t = T[currentLang];
+  const q = (document.getElementById('searchBox').value||'').toLowerCase();
+
+  let filtered = sites.filter(s => {
+    if (currentFilter !== 'all') {
+      if (currentFilter === 'telegram' && s.type !== 'telegram') return false;
+      if (currentFilter === 'website' && s.type !== 'website') return false;
+      if (currentFilter === 'govt' && s.category !== 'govt') return false;
+      if (currentFilter === 'ngo' && s.category !== 'ngo') return false;
+    }
+    if (q) return s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q);
+    return true;
+  });
+
+  const tgSites = filtered.filter(s => s.type === 'telegram');
+  const webSites = filtered.filter(s => s.type === 'website' || s.category === 'govt' || s.category === 'ngo');
+
+  // show/hide sections
+  document.getElementById('tg-section-heading').style.display = tgSites.length ? 'flex' : 'none';
+  document.getElementById('web-section-heading').style.display = webSites.length ? 'flex' : 'none';
+
+  renderGrid('tg-grid', tgSites, t);
+  renderGrid('web-grid', webSites, t);
+}
+
+function renderGrid(gridId, list, t) {
+  const grid = document.getElementById(gridId);
+  if (!list.length) { grid.innerHTML = ''; return; }
+
+  grid.innerHTML = list.map(s => {
+    const avatarHtml = s.icon
+      ? `<img class="card-avatar" src="${s.icon}" alt="${s.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="card-avatar-fallback" style="display:none;background:${s.iconBg};color:${s.iconColor}">${s.iconFallback}</div>`
+      : `<div class="card-avatar-fallback" style="background:${s.iconBg};color:${s.iconColor}">${s.iconFallback}</div>`;
+
+    const badgeHtml = s.badges.map(b => {
+      const labels = {
+        'badge-tg': `<span class="badge badge-tg">Telegram</span>`,
+        'badge-web': `<span class="badge badge-web">Website</span>`,
+        'badge-govt': `<span class="badge badge-govt">Govt</span>`,
+        'badge-ngo': `<span class="badge badge-ngo">NGO/Int'l</span>`,
+      };
+      return labels[b] || '';
+    }).join('');
+
+    const subsHtml = s.subs
+      ? `<span class="subs-count">👥 ${s.subs} ${s.type === 'telegram' && s.subs && s.subs.includes('members') ? t.membersLabel : t.subsLabel}</span>`
+      : '';
+
+    const tgBtn = s.tgLink
+      ? `<a href="${s.tgLink}" target="_blank" rel="noopener" class="btn btn-tg">${t.btnJoin}</a>`
+      : '';
+    const webBtn = s.website
+      ? `<a href="${s.website}" target="_blank" rel="noopener" class="btn btn-web">${t.btnVisit}</a>`
+      : '';
+    const copyLink = s.tgLink || s.website;
+    const copyBtn = copyLink
+      ? `<button class="btn btn-copy" onclick="copyLink('${copyLink}',event)" title="Copy link">${t.btnCopy}</button>`
+      : '';
+
+    const cardClass = s.type === 'telegram' ? 'tg-card' : 'web-card';
+
+    return `
+      <div class="site-card ${cardClass}" onclick="openModal(${s.id})">
+        <div class="card-header">
+          ${avatarHtml}
+          <div class="card-info">
+            <div class="card-name">${s.name}</div>
+            <div class="card-meta">${badgeHtml}${subsHtml}</div>
+          </div>
+        </div>
+        <p class="card-desc">${s.desc}</p>
+        <div class="card-actions" onclick="event.stopPropagation()">
+          ${tgBtn}${webBtn}${copyBtn}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// FILTER & SEARCH
+// ═══════════════════════════════════════
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderAll();
+}
+
+function filterSites() { renderAll(); }
+
+// ═══════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════
+function openModal(id) {
+  const s = sites.find(x => x.id === id);
+  const t = T[currentLang];
+  if (!s) return;
+
+  const avatarHtml = s.icon
+    ? `<img src="${s.icon}" style="width:64px;height:64px;border-radius:14px;object-fit:cover" onerror="this.style.display='none'" />`
+    : `<div style="width:64px;height:64px;border-radius:14px;background:${s.iconBg};color:${s.iconColor};display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:800">${s.iconFallback}</div>`;
+
+  const subsLine = s.subs
+    ? `<p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem">👥 <strong style="color:var(--teal)">${s.subs}</strong> ${t.modalSubs}</p>`
+    : '';
+
+  const tgBtn = s.tgLink
+    ? `<a href="${s.tgLink}" target="_blank" rel="noopener" class="btn btn-tg" style="flex:1;justify-content:center">${t.modalJoin}</a>`
+    : '';
+  const webBtn = s.website
+    ? `<a href="${s.website}" target="_blank" rel="noopener" class="btn btn-web" style="flex:1;justify-content:center">${t.modalVisit}</a>`
+    : '';
+
+  document.getElementById('modal-content').innerHTML = `
+    <div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.25rem">
+      ${avatarHtml}
+      <div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:0.25rem">${s.name}</h2>
+        ${subsLine}
+      </div>
+    </div>
+    <div style="margin-bottom:1.25rem">
+      <p style="font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem">${t.modalAbout}</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.7">${s.desc}</p>
+    </div>
+    ${s.tgLink ? `<div style="margin-bottom:0.75rem"><p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.3rem">Telegram</p><a href="${s.tgLink}" target="_blank" style="color:var(--teal);font-size:0.88rem;text-decoration:none;font-weight:600">${s.tgLink}</a></div>` : ''}
+    ${s.website ? `<div style="margin-bottom:1.25rem"><p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.3rem">Website</p><a href="${s.website}" target="_blank" style="color:var(--amber);font-size:0.88rem;text-decoration:none;font-weight:600">${s.website}</a></div>` : ''}
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem">${tgBtn}${webBtn}</div>
+  `;
+  document.getElementById('siteModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('siteModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('siteModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('siteModal')) closeModal();
+});
+
+// ═══════════════════════════════════════
+// COPY LINK
+// ═══════════════════════════════════════
+function copyLink(url, e) {
+  e.stopPropagation();
+  navigator.clipboard.writeText(url).catch(() => {});
+  showToast(T[currentLang].copySuccess + ' 🔗');
+}
+
+// ═══════════════════════════════════════
+// TICKER
+// ═══════════════════════════════════════
+function buildTicker() {
+  const items = sites.filter(s => s.subs).map(s =>
+    `<span class="ticker-item"><strong>${s.name}</strong> · ${s.subs} subscribers <span class="ticker-dot"></span></span>`
+  );
+  const doubled = [...items, ...items].join('');
+  document.getElementById('tickerInner').innerHTML = doubled;
+}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function showToast(msg) {
+  const wrap = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+</script>
+</body>
+</html>
